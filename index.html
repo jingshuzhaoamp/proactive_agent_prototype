@@ -50,6 +50,7 @@ button{font-family:inherit;}
 .agpost > div > .fbrow{flex:none;margin:0 0 4px!important}
 .agpost > div:has(> .agstack){flex-direction:row!important;align-items:flex-end;gap:4px!important}
 .agpost > div > .fbrow{flex:none;margin:0 0 4px!important}
+.msgscroll > div,.chatscroll > div{padding-bottom:72px!important;flex-shrink:0}
 </style>
 
 <style>
@@ -98,7 +99,7 @@ html,body{margin:0;height:100%;background:#E9EBEE;overflow:hidden}
         
         
         
-        <div style="flex:1;min-height:0;overflow-y:auto;margin:0 -24px;padding:0 24px;display:flex;flex-direction:column;" class="msgscroll"><div style="flex: 1; display: flex; flex-direction: column; gap: 28px; padding: 92px 0 32px; max-width: 760px; width: 100%; margin: 0 auto; height: 1104px">
+        <div style="flex:1;min-height:0;overflow-y:auto;margin:0 -24px;padding:0 24px;display:flex;flex-direction:column;" class="msgscroll"><div style="flex: 1; display: flex; flex-direction: column; gap: 28px; padding: 92px 0 32px; max-width: 760px; width: 100%; margin: 0 auto">
           <div style="display:flex;flex-direction:column;gap:16px;">
             <div style="display:flex;align-items:center;gap:12px;"><span style="flex:1;height:1px;background:#DEDFE2;"></span><span style="font-size:12px;font-weight:500;color:#8A8E99;white-space:nowrap;">Mon, Sep 7 · 9:00 AM</span><span style="flex:1;height:1px;background:#DEDFE2;"></span></div>
             <div class="agpost" style="display:flex;gap:12px;align-items:flex-start;">
@@ -619,7 +620,7 @@ html,body{margin:0;height:100%;background:#E9EBEE;overflow:hidden}
         
         
         
-        <div style="flex:1;min-height:0;overflow-y:auto;margin:0 -24px;padding:0 24px;display:flex;flex-direction:column;"><div style="flex: 1; display: flex; flex-direction: column; gap: 28px; padding: 92px 0 32px; max-width: 760px; width: 100%; margin: 0 auto; height: 1104px">
+        <div style="flex:1;min-height:0;overflow-y:auto;margin:0 -24px;padding:0 24px;display:flex;flex-direction:column;" class="chatscroll"><div style="flex: 1; display: flex; flex-direction: column; gap: 28px; padding: 92px 0 32px; max-width: 760px; width: 100%; margin: 0 auto">
           <div style="display:flex;flex-direction:column;gap:16px;">
             <div style="display:flex;align-items:center;gap:12px;"><span style="flex:1;height:1px;background:#DEDFE2;"></span><span style="font-size:12px;font-weight:500;color:#8A8E99;white-space:nowrap;">Today · Wed, Sep 9 · 9:12 AM</span><span style="flex:1;height:1px;background:#DEDFE2;"></span></div>
             <div style="display:flex;justify-content:flex-end;">
@@ -707,7 +708,7 @@ html,body{margin:0;height:100%;background:#E9EBEE;overflow:hidden}
         
         
         
-        <div style="flex:1;min-height:0;overflow-y:auto;margin:0 -24px;padding:0 24px;display:flex;flex-direction:column;"><div style="flex: 1; display: flex; flex-direction: column; gap: 28px; padding: 92px 0 32px; max-width: 760px; width: 100%; margin: 0 auto; height: 1104px">
+        <div style="flex:1;min-height:0;overflow-y:auto;margin:0 -24px;padding:0 24px;display:flex;flex-direction:column;" class="chatscroll"><div style="flex: 1; display: flex; flex-direction: column; gap: 28px; padding: 92px 0 32px; max-width: 760px; width: 100%; margin: 0 auto">
           <div style="display:flex;flex-direction:column;gap:16px;">
             <div style="display:flex;align-items:center;gap:12px;"><span style="flex:1;height:1px;background:#DEDFE2;"></span><span style="font-size:12px;font-weight:500;color:#8A8E99;white-space:nowrap;">Today · Wed, Sep 9 · 9:12 AM</span><span style="flex:1;height:1px;background:#DEDFE2;"></span></div>
             <div style="display:flex;justify-content:flex-end;">
@@ -795,7 +796,7 @@ html,body{margin:0;height:100%;background:#E9EBEE;overflow:hidden}
         
         
         
-        <div style="flex:1;min-height:0;overflow-y:auto;margin:0 -24px;padding:0 24px;display:flex;flex-direction:column;"><div style="flex: 1; display: flex; flex-direction: column; gap: 28px; padding: 92px 0 32px; max-width: 760px; width: 100%; margin: 0 auto; height: 1104px">
+        <div style="flex:1;min-height:0;overflow-y:auto;margin:0 -24px;padding:0 24px;display:flex;flex-direction:column;" class="chatscroll"><div style="flex: 1; display: flex; flex-direction: column; gap: 28px; padding: 92px 0 32px; max-width: 760px; width: 100%; margin: 0 auto">
           <div style="display:flex;flex-direction:column;gap:16px;">
             <div style="display:flex;align-items:center;gap:12px;"><span style="flex:1;height:1px;background:#DEDFE2;"></span><span style="font-size:12px;font-weight:500;color:#8A8E99;white-space:nowrap;">Today · Wed, Sep 9 · 9:12 AM</span><span style="flex:1;height:1px;background:#DEDFE2;"></span></div>
             <div style="display:flex;justify-content:flex-end;">
@@ -2235,6 +2236,7 @@ function fit() {
 window.addEventListener('resize', fit);
 fit();
 render();
+setTimeout(() => document.querySelectorAll('.msgscroll,.chatscroll').forEach(el => { el.scrollTop = el.scrollHeight; }), 80);
 
 </script>
 </body>
